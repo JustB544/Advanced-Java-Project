@@ -27,6 +27,7 @@ export class AppComponent implements OnInit{
   request!:ReserveRoomRequest;
   currentCheckInVal!:string;
   currentCheckOutVal!:string;
+  welcomeMsg!:string[];
 
     ngOnInit(){
       this.roomsearch= new FormGroup({
@@ -35,6 +36,7 @@ export class AppComponent implements OnInit{
       });
 
  //     this.rooms=ROOMS;
+      this.getWelcomeMessage().subscribe((data) => this.welcomeMsg = data)
 
 
     const roomsearchValueChanges$ = this.roomsearch.valueChanges;
@@ -44,6 +46,10 @@ export class AppComponent implements OnInit{
       this.currentCheckInVal = x.checkin;
       this.currentCheckOutVal = x.checkout;
     });
+  }
+
+  getWelcomeMessage():Observable<string[]> {
+    return this.httpClient.get<string[]>(this.baseURL + "/welcome");
   }
 
     onSubmit({value,valid}:{value:Roomsearch,valid:boolean}){
